@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIMP Load Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TRIMP Load Calculator</h1>
+    <p class="subtitle">Training load quantification &amp; injury-risk monitoring via Acute:Chronic Workload Ratio</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. Athlete profile</h2>
+      <div class="row">
+        <label>Resting HR (bpm) <input type="number" id="hrRest" value="55"></label>
+        <label>Max HR (bpm) <input type="number" id="hrMax" value="188"></label>
+        <label>Sex
+          <select id="sex">
+            <option value="male">Male (Y=1.92)</option>
+            <option value="female">Female (Y=1.67)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Method</h2>
+      <div class="row">
+        <label><input type="radio" name="method" value="banister" checked> Banister TRIMP (needs avg HR)</label>
+        <label><input type="radio" name="method" value="edwards"> Edwards TRIMP (needs HR zone minutes)</label>
+        <label><input type="radio" name="method" value="rpe"> Session-RPE (Foster, needs RPE 0–10)</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Session log</h2>
+      <p class="hint">One session per line: <code>date, duration_min, value</code><br>
+      value = avg HR (Banister) · comma-separated zone minutes z1;z2;z3;z4;z5 (Edwards) · RPE 0-10 (session-RPE)</p>
+      <textarea id="log" rows="10">2026-06-16, 60, 152
+2026-06-17, 45, 165
+2026-06-18, 30, 140
+2026-06-19, 75, 158
+2026-06-20, 20, 130
+2026-06-22, 90, 148
+2026-06-23, 50, 170</textarea>
+      <button id="calcBtn">Calculate</button>
+    </section>
+
+    <section class="panel">
+      <h2>4. Results</h2>
+      <div id="summary" class="summary"></div>
+      <table id="resultsTable">
+        <thead>
+          <tr><th>Date</th><th>Load</th><th>Acute (7d avg)</th><th>Chronic (28d avg)</th><th>ACWR</th><th>Zone</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Methods: Banister et al. (1975); Edwards (1993); Foster et al. (2001) session-RPE; ACWR interpretation per Gabbett (2016, <em>Br J Sports Med</em>). Not a substitute for individualized clinical judgment.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
